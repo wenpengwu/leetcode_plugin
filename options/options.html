@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>LeetCode CN 助手 - 设置</title>
+  <style>
+    body {
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      max-width: 640px;
+      margin: 24px auto;
+      padding: 0 16px 80px;
+      color: #1f2937;
+    }
+    h1 { font-size: 20px; margin-bottom: 4px; }
+    .hint { color: #6b7280; font-size: 13px; margin-bottom: 24px; }
+    .field { margin-bottom: 16px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+    input[type="text"], input[type="password"] {
+      width: 100%; padding: 8px 10px; border: 1px solid #d1d5db;
+      border-radius: 6px; font-size: 14px; box-sizing: border-box;
+    }
+    .row { display: flex; align-items: center; gap: 8px; }
+    button {
+      padding: 8px 16px; border-radius: 6px; border: 1px solid #2563eb;
+      background: #2563eb; color: #fff; cursor: pointer; font-size: 14px;
+    }
+    button.secondary { background: #fff; color: #2563eb; }
+    #status { margin-top: 12px; font-size: 13px; min-height: 20px; }
+    .ok { color: #059669; }
+    .err { color: #dc2626; }
+  </style>
+</head>
+<body>
+  <h1>LeetCode CN 助手 — 设置</h1>
+  <div class="hint">配置 LLM 后端（OpenAI 兼容协议）与每日提醒。</div>
+
+  <div class="field">
+    <label for="llmBaseURL">LLM Base URL</label>
+    <input type="text" id="llmBaseURL" placeholder="https://api.deepseek.com/v1" />
+  </div>
+
+  <div class="field">
+    <label for="llmApiKey">API Key</label>
+    <input type="password" id="llmApiKey" placeholder="sk-..." />
+  </div>
+
+  <div class="field">
+    <label for="llmModel">模型名</label>
+    <input type="text" id="llmModel" placeholder="deepseek-chat" />
+  </div>
+
+  <div class="field">
+    <label for="preferredLang">默认代码语言</label>
+    <select id="preferredLang">
+      <option value="">跟随 leetcode 页面当前语言</option>
+    </select>
+    <div class="hint" style="margin-top:4px;">设置后抓取题目时优先使用该语言模板；侧栏可临时切换。</div>
+  </div>
+
+  <div class="field">
+    <label>
+      <input type="checkbox" id="reminderEnabled" /> 启用每日一题提醒（打开 leetcode.cn 时检查）
+    </label>
+  </div>
+
+  <div class="row">
+    <button id="save">保存</button>
+    <button id="test" class="secondary">测试连接</button>
+  </div>
+  <div id="status"></div>
+
+  <script src="../lib/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

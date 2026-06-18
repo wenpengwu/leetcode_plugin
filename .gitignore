@@ -1,0 +1,21 @@
+# Claude Code 本地配置与缓存
+.claude/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 导出的对话记录
+*-leetcode-httpsle.txt
+2026-*-leetcode-*.txt
+
+# 日志
+*.log

@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "LeetCode CN 助手",
+  "version": "0.1.0",
+  "description": "在 leetcode.cn 答题时共享当前题目向 AI 提问思路，并每日提醒未答的每日一题。",
+  "permissions": ["sidePanel", "storage", "notifications", "tabs"],
+  "host_permissions": [
+    "https://leetcode.cn/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "打开 LeetCode 助手侧栏"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://leetcode.cn/*"],
+      "js": ["lib/storage.js", "lib/leetcode.js", "content/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options/options.html",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

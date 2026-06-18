@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>LeetCode 助手</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">LeetCode 助手</span>
+    <span class="actions">
+      <button id="refreshBtn" title="重新抓取当前页面题目">重抓题目</button>
+      <button id="clearBtn" title="清空对话">清空</button>
+    </span>
+  </header>
+
+  <section id="problemCard" class="problem-card empty">
+    <div class="empty-hint">打开任意 leetcode.cn 题目页即可自动加载题目。</div>
+  </section>
+  <section id="chat" class="chat"></section>
+
+  <footer class="composer">
+    <textarea id="input" rows="2" placeholder="向 AI 提问答题思路…（Enter 发送，Shift+Enter 换行）"></textarea>
+    <button id="sendBtn">发送</button>
+  </footer>
+
+  <script src="../lib/storage.js"></script>
+  <script src="../lib/leetcode.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
